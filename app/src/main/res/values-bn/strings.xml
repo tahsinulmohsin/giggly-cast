@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="byline">Giggly Gadgets-এর তৈরি</string>
+
+    <string name="notif_channel_name">রিসিভারের অবস্থা</string>
+    <string name="notif_channel_desc">AirPlay রিসিভার চালু থাকলে দেখায়</string>
+    <string name="notif_idle">AirPlay রিসিভার চালু হচ্ছে…</string>
+    <string name="notif_idle_named">“%1$s” নামে প্রস্তুত</string>
+    <string name="notif_mirroring">%1$s থেকে মিররিং চলছে</string>
+
+    <string name="action_start">রিসিভার চালু করুন</string>
+    <string name="action_stop">রিসিভার বন্ধ করুন</string>
+    <string name="action_settings">সেটিংস</string>
+    <string name="action_show_picture">ছবি দেখান</string>
+    <string name="action_grant_overlay">চালু করুন</string>
+
+    <string name="head_stopped_lead">Giggly Cast</string>
+    <string name="head_stopped_accent">বন্ধ আছে।</string>
+    <string name="head_idle_lead">প্রস্তুত</string>
+    <string name="head_idle_accent">AirPlay-এর জন্য।</string>
+    <string name="head_mirroring_lead">এখন দেখাচ্ছে</string>
+    <string name="head_error_lead">চালু করা</string>
+    <string name="head_error_accent">যায়নি।</string>
+
+    <string name="status_stopped">Apple ডিভাইসে দেখা যাচ্ছে না</string>
+    <string name="status_starting">প্রস্তুত হচ্ছে…</string>
+    <string name="status_idle">অপেক্ষা করছে</string>
+    <string name="status_idle_ip">%1$s-এ অপেক্ষা করছে</string>
+    <string name="status_mirroring">মিররিং চলছে</string>
+    <string name="status_error">রিসিভার থেমে গেছে</string>
+    <string name="error_no_network">Wi‑Fi বা Ethernet সংযোগ নেই। টিভিকে বাড়ির নেটওয়ার্কে যুক্ত করে আবার চালু করুন।</string>
+    <string name="error_mdns">নেটওয়ার্কে এই টিভির ঘোষণা দেওয়া যায়নি (ত্রুটি %1$d)। রিসিভারটি আবার চালু করুন।</string>
+    <string name="error_engine">AirPlay ইঞ্জিন চালু করা যায়নি: %1$s</string>
+
+    <string name="body_stopped">রিসিভার চালু করলে আপনার iPhone, iPad ও Mac-এর Screen Mirroring-এ এই টিভি দেখা যাবে।</string>
+    <string name="body_idle">iPhone-এ Control Center খুলুন, Screen Mirroring বেছে নিন, তারপর “%1$s” নির্বাচন করুন।</string>
+    <string name="body_mirroring">ছবিটি আলাদা স্ক্রিনে দেখা যাচ্ছে। বন্ধ করতে iPhone-এর Control Center খুলে Stop Mirroring বেছে নিন।</string>
+
+    <string name="label_name">AirPlay নাম</string>
+    <string name="label_network">নেটওয়ার্ক</string>
+    <string name="label_quality">মান</string>
+    <string name="label_overlay">সংযোগ হলে অটো-ওপেন</string>
+    <string name="value_no_network">সংযুক্ত নয়</string>
+    <string name="value_granted">চালু</string>
+    <string name="value_not_granted">বন্ধ</string>
+    <string name="overlay_explainer">iPhone সংযুক্ত হলে অন্য অ্যাপ খোলা থাকলেও Giggly Cast নিজে থেকে সামনে চলে আসবে।</string>
+    <string name="overlay_adb_hint">এই Google TV সেটিংটি লুকিয়ে রাখে। একবার কম্পিউটার থেকে চালু করুন:</string>
+
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_apply_note">পরিবর্তন সঙ্গে সঙ্গে কার্যকর হয়। মিররিং চলাকালীন বদলালে সেশনটি আবার শুরু হবে।</string>
+    <string name="section_receiver">রিসিভার</string>
+    <string name="section_video">ভিডিওর মান</string>
+    <string name="section_about">সম্পর্কে</string>
+    <string name="label_start_on_boot">টিভি চালু হলেই শুরু হবে</string>
+    <string name="start_on_boot_desc">অ্যাপ না খুলেই AirPlay-এর জন্য প্রস্তুত।</string>
+    <string name="label_passcode">পাসকোড</string>
+    <string name="passcode_off">বন্ধ। আপনার Wi‑Fi-এর যে কেউ মিরর করতে পারবে।</string>
+    <string name="passcode_on">চালু · %1$d সংখ্যা</string>
+    <string name="cap_1080_desc">সবচেয়ে পরিষ্কার ছবি। এই Chromecast-এর জন্য প্রস্তাবিত।</string>
+    <string name="cap_720_desc">Wi‑Fi-এর ওপর কম চাপ। মিররিং আটকে গেলে এটি চেষ্টা করুন।</string>
+    <string name="about_version">সংস্করণ %1$s · ইঞ্জিন %2$s</string>
+    <string name="field_hint">সেভ করতে কিবোর্ডে Done চাপুন।</string>
+</resources>

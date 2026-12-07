@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Giggly Cast</string>
+    <string name="byline">by Giggly Gadgets</string>
+
+    <!-- Notification -->
+    <string name="notif_channel_name">Receiver status</string>
+    <string name="notif_channel_desc">Shows while the AirPlay receiver is running</string>
+    <string name="notif_idle">Starting AirPlay receiver…</string>
+    <string name="notif_idle_named">Ready as “%1$s”</string>
+    <string name="notif_mirroring">Mirroring from %1$s</string>
+
+    <!-- Actions -->
+    <string name="action_start">Start receiver</string>
+    <string name="action_stop">Stop receiver</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_show_picture">Show picture</string>
+    <string name="action_grant_overlay">Turn on</string>
+
+    <!-- Home headline: lead line in white, accent line in brand red -->
+    <string name="head_stopped_lead">Giggly Cast</string>
+    <string name="head_stopped_accent">is off.</string>
+    <string name="head_idle_lead">Ready for</string>
+    <string name="head_idle_accent">AirPlay.</string>
+    <string name="head_mirroring_lead">Now showing</string>
+    <string name="head_error_lead">Couldn’t</string>
+    <string name="head_error_accent">start.</string>
+
+    <string name="status_stopped">Not visible to Apple devices</string>
+    <string name="status_starting">Getting ready…</string>
+    <string name="status_idle">Listening</string>
+    <string name="status_idle_ip">Listening on %1$s</string>
+    <string name="status_mirroring">Mirroring</string>
+    <string name="status_error">Receiver stopped</string>
+    <string name="error_no_network">No Wi‑Fi or Ethernet connection. Connect the TV to your home network, then start again.</string>
+    <string name="error_mdns">Couldn’t announce this TV on the network (error %1$d). Restart the receiver.</string>
+    <string name="error_engine">The AirPlay engine couldn’t start: %1$s</string>
+
+    <string name="body_stopped">Start the receiver and this TV shows up in Screen Mirroring on your iPhone, iPad and Mac.</string>
+    <string name="body_idle">On your iPhone, open Control Center, choose Screen Mirroring, then pick “%1$s”.</string>
+    <string name="body_mirroring">The picture is on its own screen. To stop, open Control Center on your iPhone and choose Stop Mirroring.</string>
+
+    <!-- Facts panel -->
+    <string name="label_name">AirPlay name</string>
+    <string name="label_network">Network</string>
+    <string name="label_quality">Quality</string>
+    <string name="label_overlay">Auto-open on connect</string>
+    <string name="value_no_network">Not connected</string>
+    <string name="value_granted">On</string>
+    <string name="value_not_granted">Off</string>
+    <string name="overlay_explainer">Lets Giggly Cast jump to the front when your iPhone connects, even while another app is open.</string>
+    <string name="overlay_adb_hint">This Google TV hides that setting. Turn it on once from a computer:</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_apply_note">Changes apply right away. Changing them while mirroring restarts the session.</string>
+    <string name="section_receiver">Receiver</string>
+    <string name="section_video">Video quality</string>
+    <string name="section_about">About</string>
+    <string name="label_start_on_boot">Start when the TV turns on</string>
+    <string name="start_on_boot_desc">Ready for AirPlay without opening the app.</string>
+    <string name="label_passcode">Passcode</string>
+    <string name="passcode_off">Off. Anyone on your Wi‑Fi can mirror.</string>
+    <string name="passcode_on">On · %1$d digits</string>
+    <string name="cap_1080_desc">Sharpest picture. Recommended for this Chromecast.</string>
+    <string name="cap_720_desc">Lighter on Wi‑Fi. Try this if mirroring stutters.</string>
+    <string name="about_version">Version %1$s · engine %2$s</string>
+    <string name="field_hint">Press Done on the keyboard to save.</string>
+</resources>

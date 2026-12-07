@@ -1,0 +1,24 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/app/.cxx/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Built by scripts/build-deps.sh (OpenSSL static libs, ~27 MB)
+/app/src/main/cpp/third_party/prebuilt/
+
+# OS / tooling noise
+.DS_Store
+.kotlin/
+.claude-flow/
+.impeccable/
