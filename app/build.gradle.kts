@@ -17,8 +17,8 @@ android {
         minSdk = 31          // Android TV 12
         targetSdk = 34       // Android TV 14 (Chromecast with Google TV 4K, late 2024+ builds)
         // Semantic version; versionCode = major * 10000 + minor * 100 + patch.
-        versionName = "1.0.0"
-        versionCode = 10000
+        versionName = "1.0.1"
+        versionCode = 10001
 
         ndk {
             // Chromecast with Google TV (Sabrina / Boreal) ships a 32-bit userspace on its
@@ -48,6 +48,27 @@ android {
         }
     }
 
+    // Release signing. The keystore and passwords never live in this repo: they come from
+    // Gradle properties (~/.gradle/gradle.properties) or environment variables of the same name:
+    //   GIGGLYCAST_STORE_FILE, GIGGLYCAST_STORE_PASSWORD, GIGGLYCAST_KEY_ALIAS, GIGGLYCAST_KEY_PASSWORD
+    // Without them (a fork, CI without secrets) release builds fall back to the debug key.
+    fun signingValue(name: String): String? =
+        (project.findProperty(name) as String?) ?: System.getenv(name)
+    val releaseStore = signingValue("GIGGLYCAST_STORE_FILE")?.let { file(it) }?.takeIf { it.exists() }
+
+    signingConfigs {
+        if (releaseStore != null) {
+            create("release") {
+                storeFile = releaseStore
+                storePassword = signingValue("GIGGLYCAST_STORE_PASSWORD")
+                keyAlias = signingValue("GIGGLYCAST_KEY_ALIAS")
+                keyPassword = signingValue("GIGGLYCAST_KEY_PASSWORD")
+                enableV2Signing = true
+                enableV3Signing = true
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -56,8 +77,12 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            // Sideload-friendly default: sign with the debug key until you add your own keystore.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (releaseStore != null) {
+                signingConfigs.getByName("release")
+            } else {
+                logger.warn("Giggly Cast: no release keystore configured (GIGGLYCAST_STORE_FILE); signing release with the debug key")
+                signingConfigs.getByName("debug")
+            }
             ndk {
                 // Native libs are stripped by AGP; don't package a separate symbols file.
                 debugSymbolLevel = "NONE"

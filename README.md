@@ -7,7 +7,7 @@
 
 An AirPlay receiver for the Chromecast with Google TV 4K. iPhones, iPads and Macs see the TV in Screen Mirroring and can mirror their screen to it, with sound. It is open source (GPL-3.0) and built for this one device: 32-bit ARM only, hardware video decoding on the Amlogic S905D3G, and a small memory footprint so Google TV doesn't kill it in the background.
 
-Status: version 1.0.0 is tested on a Chromecast with Google TV 4K (Android TV 14) mirroring from a MacBook Air, at about 58 fps in 1080p with roughly 10 ms of decode time on the TV. Mirroring from an iPhone and ALAC music streaming are built but not yet tried on hardware. See [CHANGELOG.md](CHANGELOG.md).
+Status: version 1.0.1 is tested on a Chromecast with Google TV 4K (Android TV 14) mirroring from a MacBook Air, at about 58 fps in 1080p with roughly 10 ms of decode time on the TV. Mirroring from an iPhone and ALAC music streaming are built but not yet tried on hardware. See [CHANGELOG.md](CHANGELOG.md).
 
 <img src="app/src/test/snapshots/images/io.github.gigglycast.ui_ScreensScreenshotTest_home_idle.png" alt="Giggly Cast home screen, ready for AirPlay">
 
@@ -28,7 +28,15 @@ These images are the app's own screenshot tests (`./gradlew verifyPaparazziDebug
 
 ## Download
 
-Get `giggly-cast-1.0.0.apk` from the [latest release](https://github.com/tahsinulmohsin/giggly-cast/releases/latest) and follow [Installing on a Chromecast with Google TV 4K](#installing-on-a-chromecast-with-google-tv-4k). The release APK is signed with a debug key, which is fine for sideloading on your own TV; build and sign your own if you redistribute it.
+Get `giggly-cast-<version>.apk` from the [latest release](https://github.com/tahsinulmohsin/giggly-cast/releases/latest) and follow [Installing on a Chromecast with Google TV 4K](#installing-on-a-chromecast-with-google-tv-4k).
+
+From 1.0.1 on, releases are signed with the project's release key. Its certificate SHA-256 fingerprint is:
+
+```
+CD:0B:E6:9A:AF:86:72:3C:DB:69:DF:1C:2E:1B:59:B1:23:98:AA:9F:37:18:CD:1A:79:10:CE:0B:28:04:D6:67
+```
+
+Check a download against it with `apksigner verify --print-certs giggly-cast-<version>.apk` (apksigner is in the SDK's build-tools). Version 1.0.0 was signed with a debug key, so going from 1.0.0 to a later version needs a one-time uninstall first (`adb uninstall io.github.gigglycast`, which also resets Giggly Cast's settings and pairing key). Later updates install over the top.
 
 ## What it supports
 
@@ -115,7 +123,16 @@ export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 
 The APK is `app/build/outputs/apk/release/app-release.apk`, about 5.3 MB, with native code for `armeabi-v7a` only. Release builds are minified with R8 and the native libraries are stripped.
 
-The release build is signed with the debug key so it can be sideloaded without setup. If you plan to give the APK to other people, add your own keystore under `signingConfigs` in `app/build.gradle.kts`. An APK signed with one key can't be updated in place by an APK signed with another, so pick the key before the first install you care about.
+Release builds are signed with a keystore that is never stored in the repo. Point Gradle at yours with four properties, either in `~/.gradle/gradle.properties` or as environment variables:
+
+```
+GIGGLYCAST_STORE_FILE=/path/to/release.jks
+GIGGLYCAST_STORE_PASSWORD=...
+GIGGLYCAST_KEY_ALIAS=...
+GIGGLYCAST_KEY_PASSWORD=...
+```
+
+Without them (a fork, for example) the release build falls back to the debug key and Gradle prints a warning. An APK signed with one key can't be installed over an app signed with another, so keep the keystore and its password backed up: losing them means users have to uninstall to get the next version.
 
 The Chromecast runs a 32-bit userspace, so the default build is 32-bit only. Apple-silicon emulators are 64-bit only; for UI testing there, add `arm64-v8a` with:
 
@@ -178,7 +195,7 @@ adb connect 192.168.0.42:5555
 ### 3. Install
 
 ```bash
-adb install -r giggly-cast-1.0.0.apk
+adb install -r giggly-cast-1.0.1.apk
 ```
 
 Use the path to the APK you downloaded from Releases, or `app/build/outputs/apk/release/app-release.apk` if you built it yourself.
